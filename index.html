@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ec.lec.tic in Oakhurst, California — home, vintage, garden, gifts, artisan goods, and one-of-a-kind finds." />
+  <title>Ec.lec.tic | Home • Vintage • Garden • Gifts</title>
+
+  <style>
+    :root {
+      --sage: #6f7e69;
+      --sage-dark: #3f4e3d;
+      --olive: #8f9779;
+      --cream: #f7f2e8;
+      --linen: #fffdf8;
+      --walnut: #6a4c39;
+      --gold: #b99a5e;
+      --ink: #292820;
+      --muted: #6b685f;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(50, 42, 32, 0.14);
+      --soft-shadow: 0 10px 28px rgba(50, 42, 32, 0.1);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(185,154,94,.12), transparent 28%),
+        var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .76rem;
+      font-weight: 800;
+      margin-bottom: .7rem;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      color: var(--sage-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section-heading {
+      margin-bottom: 2.5rem;
+    }
+
+    .topbar {
+      background: var(--sage-dark);
+      color: var(--cream);
+      font-size: .9rem;
+      padding: .58rem 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      text-align: center;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 253, 248, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(111,126,105,.15);
+    }
+
+    .nav-wrap {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--sage-dark);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.38rem;
+      letter-spacing: .03em;
+      color: var(--sage-dark);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: .92rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -.35rem;
+      height: 2px;
+      background: var(--gold);
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      right: 0;
+    }
+
+    .nav-cta {
+      padding: .78rem 1.08rem;
+      border-radius: 999px;
+      background: var(--sage-dark);
+      color: var(--cream) !important;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .menu-button {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--sage-dark);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(28,34,27,.78) 0%, rgba(28,34,27,.5) 48%, rgba(28,34,27,.12) 100%),
+        url("hero-header2.webp") center/cover no-repeat;
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(transparent, var(--cream));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      padding: 7rem 0 9rem;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .52rem .85rem;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .72rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.3rem, 10vw, 7.4rem);
+      line-height: .92;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 8px 30px rgba(0,0,0,.28);
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: clamp(1rem, 2.5vw, 1.24rem);
+      color: rgba(255,255,255,.92);
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      border-radius: 999px;
+      padding: .95rem 1.35rem;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: #221d15;
+      box-shadow: 0 14px 34px rgba(185,154,94,.35);
+    }
+
+    .button-light {
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.42);
+      backdrop-filter: blur(10px);
+    }
+
+    .intro {
+      margin-top: -58px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .intro-card {
+      background: var(--linen);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      border: 1px solid rgba(111,126,105,.12);
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: .7rem;
+    }
+
+    .quick-icon {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(111,126,105,.12);
+      color: var(--sage-dark);
+      font-size: 1.2rem;
+    }
+
+    .quick-item strong {
+      display: block;
+      color: var(--sage-dark);
+      margin-bottom: .08rem;
+    }
+
+    .quick-item span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .collection-card {
+      min-height: 360px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      box-shadow: var(--soft-shadow);
+      background: #ddd;
+    }
+
+    .collection-card img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 35%, rgba(25,29,24,.82));
+      z-index: 1;
+    }
+
+    .collection-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .collection-content {
+      position: absolute;
+      left: 1.25rem;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 2;
+      color: var(--white);
+    }
+
+    .collection-content h3 {
+      font-family: Georgia, serif;
+      font-size: 1.55rem;
+      margin-bottom: .35rem;
+    }
+
+    .collection-content p {
+      color: rgba(255,255,255,.82);
+      font-size: .92rem;
+    }
+
+    .story {
+      background: var(--linen);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .story-image-wrap {
+      position: relative;
+    }
+
+    .story-main {
+      border-radius: 28px;
+      min-height: 560px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .story-floating {
+      position: absolute;
+      width: 42%;
+      right: -6%;
+      bottom: -8%;
+      border: 10px solid var(--linen);
+      border-radius: 22px;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .story-copy p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 1rem;
+      margin: 1.7rem 0 2rem;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: .8rem;
+      align-items: flex-start;
+    }
+
+    .check {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(111,126,105,.14);
+      color: var(--sage-dark);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      margin-top: .12rem;
+      font-weight: 900;
+    }
+
+    .gallery {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(143,151,121,.18), transparent 30%),
+        var(--cream);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 120px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      position: relative;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .g1 { grid-column: span 5; grid-row: span 3; }
+    .g2 { grid-column: span 3; grid-row: span 2; }
+    .g3 { grid-column: span 4; grid-row: span 2; }
+    .g4 { grid-column: span 3; grid-row: span 3; }
+    .g5 { grid-column: span 4; grid-row: span 2; }
+    .g6 { grid-column: span 5; grid-row: span 3; }
+    .g7 { grid-column: span 4; grid-row: span 2; }
+    .g8 { grid-column: span 3; grid-row: span 2; }
+    .g9 { grid-column: span 5; grid-row: span 2; }
+
+    .visit {
+      background: var(--sage-dark);
+      color: var(--cream);
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 3rem;
+      align-items: stretch;
+    }
+
+    .visit-copy {
+      padding: 1rem 0;
+    }
+
+    .visit .section-title {
+      color: var(--cream);
+    }
+
+    .visit .section-copy {
+      color: rgba(247,242,232,.78);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .info-card {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      padding: 1rem 1.1rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--cream);
+    }
+
+    .info-card span,
+    .info-card a {
+      color: rgba(247,242,232,.78);
+    }
+
+    .visit-photo {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 520px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.28);
+    }
+
+    .visit-photo img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta-band {
+      padding: 0 0 6rem;
+      background: var(--sage-dark);
+    }
+
+    .cta-panel {
+      background: var(--gold);
+      border-radius: 28px;
+      padding: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      color: #241f16;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-panel h3 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      margin-bottom: .3rem;
+    }
+
+    .cta-panel p {
+      color: rgba(36,31,22,.75);
+    }
+
+    .button-dark {
+      background: var(--sage-dark);
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    footer {
+      background: #252b24;
+      color: rgba(247,242,232,.76);
+      padding: 2.6rem 0 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      color: var(--cream);
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: .7rem;
+    }
+
+    footer h4 {
+      color: var(--cream);
+      margin-bottom: .8rem;
+    }
+
+    footer a {
+      display: block;
+      margin-bottom: .45rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 1.2rem;
+      font-size: .84rem;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        position: fixed;
+        inset: 82px 1rem auto;
+        background: var(--linen);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 1.2rem;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .intro-card {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-grid,
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-floating {
+        right: 2%;
+      }
+
+      .gallery-grid {
+        grid-auto-rows: 100px;
+      }
+
+      .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9 {
+        grid-column: span 6;
+        grid-row: span 3;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand-text span {
+        display: none;
+      }
+
+      .hero {
+        min-height: 74vh;
+        background-position: 58% center;
+      }
+
+      .hero-content {
+        padding: 5.5rem 0 8rem;
+      }
+
+      .intro-card {
+        grid-template-columns: 1fr;
+        padding: 1.15rem;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .collections-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-card {
+        min-height: 410px;
+      }
+
+      .story-main {
+        min-height: 420px;
+      }
+
+      .story-floating {
+        position: relative;
+        width: 72%;
+        right: auto;
+        bottom: auto;
+        margin: -4rem 0 0 auto;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+      }
+
+      .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .g1, .g6 {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+
+      .visit-photo {
+        min-height: 390px;
+      }
+
+      .cta-panel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>One-of-a-kind treasures in the heart of Oakhurst, California</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="Ec.lec.tic home">
+        
+        <span class="brand-text">
+          <strong>Ec.lec.tic</strong>
+          <span>Home • Vintage • Garden • Gifts</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#collections">Collections</a>
+        <a href="#about">Our Shop</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="nav-cta">Facebook</a>
+      </nav>
+
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-kicker">Locally curated • Always changing</div>
+        <h1>Beautifully<br>Ec.lec.tic</h1>
+        <p>
+          Discover vintage treasures, home décor, garden inspiration, artisan goods,
+          handcrafted gifts, and unexpected finds that make every visit feel new.
+        </p>
+        <div class="hero-actions">
+          <a href="#collections" class="button button-primary">Explore the shop</a>
+          <a href="tel:+15596427559" class="button button-light">Call (559) 642-7559</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro">
+      <div class="container">
+        <div class="intro-card reveal">
+          <div class="quick-item">
+            <div class="quick-icon">⌂</div>
+            <div><strong>Home Décor</strong><span>Warm, artistic, and unique</span></div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">✦</div>
+            <div><strong>Vintage Finds</strong><span>Character-rich treasures</span></div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">♧</div>
+            <div><strong>Garden</strong><span>Botanical gifts and accents</span></div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">♡</div>
+            <div><strong>Thoughtful Gifts</strong><span>Something special for everyone</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="collections">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Explore</div>
+          <h2 class="section-title">Collections full of personality</h2>
+          <p class="section-copy">
+            From handcrafted jewelry and stationery to bath goods, handbags,
+            garden pieces, and vintage objects, Ec.lec.tic is made for curious shoppers.
+          </p>
+        </div>
+
+        <div class="collections-grid">
+          <article class="collection-card reveal">
+            <img src="hero-rings2.webp" alt="Handcrafted ceramic rings" />
+            <div class="collection-content">
+              <h3>Artisan Jewelry</h3>
+              <p>Handmade pieces with color, texture, and character.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-yosemite-giftcards.webp" alt="Yosemite-inspired gift cards" />
+            <div class="collection-content">
+              <h3>Cards & Paper Goods</h3>
+              <p>Botanical art, local themes, and thoughtful notes.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-bathbombs.webp" alt="Bath bombs and body products" />
+            <div class="collection-content">
+              <h3>Bath & Body</h3>
+              <p>Small luxuries for a calm and cozy home.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-purses.webp" alt="Handbags and purses" />
+            <div class="collection-content">
+              <h3>Bags & Accessories</h3>
+              <p>Distinctive pieces that are easy to love.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-bottles.webp" alt="Vintage glass bottles" />
+            <div class="collection-content">
+              <h3>Vintage Finds</h3>
+              <p>Objects with history, patina, and a story to tell.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-mens-leather.webp" alt="Men's leather goods" />
+            <div class="collection-content">
+              <h3>Leather Goods</h3>
+              <p>Useful, timeless, and naturally handsome.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-plants-lamp-ventage-atmosphere.webp" alt="Plants and vintage home atmosphere" />
+            <div class="collection-content">
+              <h3>Garden & Greenery</h3>
+              <p>Plant-friendly décor and botanical inspiration.</p>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <img src="hero-products.webp" alt="Assorted boutique products" />
+            <div class="collection-content">
+              <h3>Unexpected Treasures</h3>
+              <p>The kind of finds you never knew you needed.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="container story-grid">
+        <div class="story-image-wrap reveal">
+          <img class="story-main" src="hero-inside-store.webp" alt="Inside the Ec.lec.tic store" />
+          <img class="story-floating" src="hero-bag-&-display.webp" alt="Boutique bag display" />
+        </div>
+
+        <div class="story-copy reveal">
+          <div class="eyebrow">The Ec.lec.tic experience</div>
+          <h2 class="section-title">A treasure hunt every time you visit</h2>
+          <p>
+            Ec.lec.tic is a specialty shop nestled in the heart of Oakhurst,
+            filled with a broad and ever-changing mix of home décor, vintage
+            pieces, garden accents, gifts, cards, accessories, and artisan goods.
+          </p>
+          <p>
+            Every shelf offers something different, making the shop feel less
+            like a store and more like a collection of discoveries waiting to happen.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div><strong>Locally curated selection</strong><br><span>Thoughtfully chosen items with personality.</span></div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div><strong>New finds throughout the shop</strong><br><span>The selection changes, so every visit feels fresh.</span></div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div><strong>Gifts for every kind of person</strong><br><span>From practical to playful, rustic to refined.</span></div>
+            </div>
+          </div>
+
+          <a href="#visit" class="button button-primary">Plan your visit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Inside the shop</div>
+          <h2 class="section-title">Take a look around</h2>
+          <p class="section-copy">
+            A layered mix of greenery, handcrafted goods, vintage pieces,
+            home accents, gifts, and carefully arranged displays.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item g1 reveal"><img src="hero-shop-display.webp" alt="Ec.lec.tic display" /></figure>
+          <figure class="gallery-item g2 reveal"><img src="hero-bird-giftcards.webp" alt="Bird-themed gift cards" /></figure>
+          <figure class="gallery-item g3 reveal"><img src="hero-get-cozy.webp" alt="Cozy home display" /></figure>
+          <figure class="gallery-item g4 reveal"><img src="hero-candles.webp" alt="Candles and boutique goods" /></figure>
+          <figure class="gallery-item g5 reveal"><img src="hero-rings1.webp" alt="Artisan rings" /></figure>
+          <figure class="gallery-item g6 reveal"><img src="hero-plants-lamp-ventage-atmosphere.webp" alt="Plants and vintage atmosphere" /></figure>
+          <figure class="gallery-item g7 reveal"><img src="hero-giftcards.webp" alt="Greeting cards" /></figure>
+          <figure class="gallery-item g8 reveal"><img src="hero-giftcards2.webp" alt="Gift card display" /></figure>
+          <figure class="gallery-item g9 reveal"><img src="hero-products.webp" alt="Boutique products" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <div class="eyebrow">Visit Ec.lec.tic</div>
+          <h2 class="section-title">Come discover your next favorite find</h2>
+          <p class="section-copy">
+            Stop by the shop in Oakhurst and explore a collection that blends
+            vintage character, local charm, botanical style, and thoughtful gifting.
+          </p>
+
+          <div class="info-list">
+            <div class="info-card">
+              <div>📍</div>
+              <div><strong>Address</strong><span>40282 CA-41, Oakhurst, CA 93644</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>☎</div>
+              <div><strong>Phone</strong><a href="tel:+15596427559">(559) 642-7559</a></div>
+            </div>
+
+            <div class="info-card">
+              <div>◷</div>
+              <div><strong>Hours</strong><span>Open daily at 10:00 AM<br>Please call for current closing times.</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>f</div>
+              <div><strong>Facebook</strong><a href="https://www.facebook.com/" target="_blank" rel="noopener">Follow Ec.lec.tic on Facebook</a></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="tel:+15596427559" class="button button-primary">Call the shop</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=40282+CA-41+Oakhurst+CA+93644"
+               target="_blank" rel="noopener" class="button button-light">Get directions</a>
+          </div>
+        </div>
+
+        <div class="visit-photo reveal">
+          <img src="hero-header.webp" alt="Exterior of Ec.lec.tic in Oakhurst" />
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div>
+            <h3>Something special is waiting inside.</h3>
+            <p>Visit Ec.lec.tic and experience one of Oakhurst's most distinctive local shops.</p>
+          </div>
+          <a href="tel:+15596427559" class="button button-dark">Call (559) 642-7559</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Ec.lec.tic</div>
+          <p>Home • Vintage • Garden • Gifts<br>Curated treasures in Oakhurst, California.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <a href="#collections">Collections</a>
+          <a href="#about">Our Shop</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#visit">Visit</a>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <a href="tel:+15596427559">(559) 642-7559</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=40282+CA-41+Oakhurst+CA+93644" target="_blank" rel="noopener">
+            40282 CA-41, Oakhurst, CA 93644
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="year"></span> Ec.lec.tic. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuButton.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
